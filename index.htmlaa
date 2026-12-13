@@ -1,0 +1,374 @@
+
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>این گوشه مال توئه! 🎀</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    background: linear-gradient(135deg, #e8ddff, #fff1f5, #e0f4ff, #fff3d6);
+    font-family: Tahoma, sans-serif;
+    text-align: center;
+    direction: rtl;
+    padding: 15px;
+    min-height: 100vh;
+}
+
+.card {
+    background: rgba(255,255,255,0.95);
+    max-width: 390px;
+    margin: 30px auto;
+    padding: 28px 20px;
+    border-radius: 30px;
+    box-shadow: 0 8px 30px #d6c5eb;
+    animation: appear 0.5s ease;
+}
+
+@keyframes appear {
+    from {opacity: 0; transform: translateY(15px);}
+    to {opacity: 1; transform: translateY(0);}
+}
+
+h1 {
+    color: #a178d6;
+    font-size: 25px;
+}
+
+h2 {
+    color: #9b7bd0;
+    font-size: 21px;
+}
+
+p {
+    color: #777;
+    font-size: 15px;
+    line-height: 2.2;
+}
+
+input {
+    width: 90%;
+    padding: 13px;
+    border: 2px solid #e2d2fa;
+    border-radius: 15px;
+    font-size: 16px;
+    text-align: center;
+    margin: 15px 0;
+    font-family: Tahoma;
+}
+
+button {
+    background: #c8a9f0;
+    color: white;
+    border: none;
+    padding: 13px 18px;
+    border-radius: 18px;
+    font-size: 14px;
+    cursor: pointer;
+    margin: 7px;
+    font-family: Tahoma;
+    transition: 0.2s;
+}
+
+button:hover {
+    transform: scale(1.04);
+    background: #ac83df;
+}
+
+.option {
+    display: block;
+    width: 90%;
+    margin: 12px auto;
+    background: #f0e7ff;
+    color: #8060b0;
+}
+
+.option:hover {
+    background: #e1d0ff;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.result {
+    background: #fff1f8;
+    border-radius: 18px;
+    padding: 12px;
+    margin-top: 15px;
+    color: #a178d6;
+    line-height: 2;
+}
+
+.secret {
+    background: #b8dff5;
+    color: #547b9c;
+    font-size: 12px;
+    padding: 9px 12px;
+    border-radius: 15px;
+    position: fixed;
+    bottom: 12px;
+    left: 12px;
+}
+
+.secret:hover {
+    background: #a1d3f1;
+}
+
+.small {
+    font-size: 12px;
+    color: #aaa;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<!-- صفحه اول -->
+
+<div id="page1">
+
+<h1>🎀 این گوشه مال توئه! 🎀</h1>
+
+<p>
+صبر کن ببینم... 🤨<br>
+تو کدوم دوستِ سنایی؟
+</p>
+
+<input id="name" type="text" placeholder="اسمت رو اینجا بنویس...">
+
+<br>
+
+<button onclick="start()">من خودمم، باز کن ببینم! 😌</button>
+
+<p id="message"></p>
+
+</div>
+
+<!-- صفحه دوم -->
+
+<div id="page2" class="hidden">
+
+<h2 id="hello"></h2>
+
+<p>
+اگه یه قدرت عجیب داشتی، کدومو انتخاب می‌کردی؟ 🧠
+</p>
+
+<button class="option" onclick="power(0)">نامرئی شدن 👻</button>
+<button class="option" onclick="power(1)">خوندن فکر بقیه 🧠</button>
+<button class="option" onclick="power(2)">تلپورت به تخت خواب 🛌</button>
+<button class="option" onclick="power(3)">تبدیل شدن به گربه 🐈</button>
+
+<div id="powerResult" class="result hidden"></div>
+
+<button id="powerNext" class="hidden" onclick="showPage(3)">مرحله بعدی! ➡️</button>
+
+</div>
+
+<!-- صفحه سوم -->
+
+<div id="page3" class="hidden">
+
+<h2>🍟 انتخاب سرنوشت‌ساز!</h2>
+
+<p>
+[NAME]، اگه تا آخر عمر فقط یه چیز می‌تونستی بخوری، چی بود؟
+</p>
+
+<button class="option" onclick="food(0)">پیتزا 🍕</button>
+<button class="option" onclick="food(1)">سیب‌زمینی 🍟</button>
+<button class="option" onclick="food(2)">بستنی 🍦</button>
+<button class="option" onclick="food(3)">هرچی تو یخچال باشه 😭</button>
+
+<div id="foodResult" class="result hidden"></div>
+
+<button id="foodNext" class="hidden" onclick="showPage(4)">بریم ببینیم چی می‌شه! ➡️</button>
+
+</div>
+
+<!-- صفحه چهارم -->
+
+<div id="page4" class="hidden">
+
+<h2>🤡 بخش کاملاً بی‌مصرف</h2>
+
+<p>
+[NAME]، یکی از دکمه‌ها رو بزن.<br>
+البته هیچ تضمینی برای عاقلانه بودنش نیست.
+</p>
+
+<button class="option" onclick="fun(0)">من آدم خیلی مهمی هستم 👑</button>
+<button class="option" onclick="fun(1)">یه اتفاق عجیب بنداز! 🌀</button>
+<button class="option" onclick="fun(2)">وضعیت مغزم رو بررسی کن 🧠</button>
+
+<div id="funResult" class="result hidden"></div>
+
+<button onclick="showPage(5)">خب بسه، پیام بعدی! 🤍</button>
+
+</div>
+
+<!-- صفحه پنجم -->
+
+<div id="page5" class="hidden">
+
+<h2>یه لحظه برای تو... 🤍</h2>
+
+<p>
+[NAME]...<br>
+شاید بیشتر وقتا با هم مسخره‌بازی کنیم و حرفای چرت بزنیم،
+ولی واقعاً خوشحالم که تو جزو دوستای سنا هستی. 🤍<br>
+امیدوارم همیشه کلی دلیل برای خندیدن داشته باشی؛
+مخصوصاً وقتی دلیلش خودمونیم. 😂
+</p>
+
+<button onclick="showPage(6)">پایان مأموریت! 🎉</button>
+
+</div>
+
+<!-- صفحه آخر -->
+
+<div id="page6" class="hidden">
+
+<h1>🎉 مأموریت با موفقیت تموم شد! 🎉</h1>
+
+<p>
+[NAME] عزیز،<br>
+تو برنده‌ی جایزه‌ی بزرگ شدی:
+<br><br>
+🏆 مدرک رسمی دوستِ سنا بودن<br>
+🍟 یک سیب‌زمینی خیالی<br>
+🧠 مغزی که هنوز نمی‌دونه چرا این سایت رو باز کرده<br>
+😂 و حقِ مسخره‌بازی نامحدود!
+<br><br>
+لطفاً به زندگی عادی برگرد...
+اگه زندگی عادی‌ای داری! 😭
+</p>
+
+<button onclick="restart()">دوباره از اول! 🔁</button>
+
+</div>
+
+</div>
+
+<!-- دکمه مخفی -->
+
+<button class="secret" onclick="secret()">اینجا رو نزن 😶</button>
+
+<script>
+
+let friendName = "";
+
+function start() {
+    friendName = document.getElementById("name").value.trim();
+
+    if (friendName === "") {
+        document.getElementById("message").innerHTML =
+        "اِ اِ! اول اسمت رو بنویس دیگه 😭";
+        return;
+    }
+
+    document.getElementById("hello").innerHTML =
+    "عههه " + friendName + " اومده! 😭💗";
+
+    document.getElementById("page1").classList.add("hidden");
+    showPage(2);
+}
+
+function showPage(number) {
+    for (let i = 1; i <= 6; i++) {
+        document.getElementById("page" + i).classList.add("hidden");
+    }
+
+    document.getElementById("page" + number).classList.remove("hidden");
+
+    document.querySelectorAll("#page" + number + " p").forEach(function(p) {
+        p.innerHTML = p.innerHTML.replaceAll("[NAME]", friendName);
+    });
+}
+
+function power(choice) {
+    let answers = [
+        "عه! می‌خوای یواشکی همه‌جا سرک بکشی؟ مشکوکی تو 😂",
+        "نههه! این قدرت زیادی خطرناکه، مخصوصاً تو گروه دوستا 😭",
+        "آفرین! بالاخره یکی هدف‌های مهم زندگی رو فهمید 🫡",
+        "فقط می‌خوای بخوابی و ناز بشی؟ انتخاب قابل احترامیه 🐾"
+    ];
+
+    document.getElementById("powerResult").innerHTML = answers[choice];
+    document.getElementById("powerResult").classList.remove("hidden");
+    document.getElementById("powerNext").classList.remove("hidden");
+}
+
+function food(choice) {
+    let answers = [
+        "پیتزا؟ تو و پنیر یه رابطه‌ی جدی دارین 😂",
+        "سیب‌زمینی انتخاب کردی؟ تو آدم قابل اعتمادی هستی 🍟",
+        "بستنی؟ مغزت رسماً رفته مرخصی 🍦😭",
+        "یخچال‌گردی حرفه‌ای! این دیگه استعداد ذاتی می‌خواد 😭"
+    ];
+
+    document.getElementById("foodResult").innerHTML = answers[choice];
+    document.getElementById("foodResult").classList.remove("hidden");
+    document.getElementById("foodNext").classList.remove("hidden");
+}
+
+function fun(choice) {
+    let answers = [
+        "تبریک! شما به مقام وزیر تنبلی و امور خوراکی‌ها منصوب شدید 👑",
+        "یه پنگوئن از طرف ما بهت سلام کرد. 🐧",
+        "نتیجه بررسی: مغزت ۲٪ فعال، ۹۸٪ در حال فکر به خوراکی‌هاست 😭"
+    ];
+
+    document.getElementById("funResult").innerHTML = answers[choice];
+    document.getElementById("funResult").classList.remove("hidden");
+}
+
+let secretCount = 0;
+
+function secret() {
+    secretCount++;
+
+    let messages = [
+        "گفتم نزن دیگه 😭",
+        "تو واقعاً به هیچ هشداری احترام نمی‌ذاری؟",
+        "این دکمه ازت شکایت کرد.",
+        "خب حالا که زدی، یه بار دیگه بزن ببین چی می‌شه…",
+        "تبریک! هیچ اتفاقی نیفتاد. 😂",
+        "سنا از این حرکتت باخبر شد. 👁️",
+        "دکمه خسته شد، تو خسته نشدی؟ 😭",
+        "تو رسماً خطرناک‌ترین بازدیدکننده‌ای."
+    ];
+
+    alert(messages[(secretCount - 1) % messages.length]);
+}
+
+function restart() {
+    friendName = "";
+    secretCount = 0;
+
+    document.getElementById("name").value = "";
+    document.getElementById("message").innerHTML = "";
+
+    document.getElementById("powerResult").classList.add("hidden");
+    document.getElementById("powerNext").classList.add("hidden");
+
+    document.getElementById("foodResult").classList.add("hidden");
+    document.getElementById("foodNext").classList.add("hidden");
+
+    document.getElementById("funResult").classList.add("hidden");
+
+    showPage(1);
+}
+
+</script>
+
+</body>
+</html>
